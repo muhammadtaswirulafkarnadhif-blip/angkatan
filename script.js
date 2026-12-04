@@ -56,21 +56,21 @@ const membersData = [
 // 2. DATA 15 FOTO OUR MEMORIES (Ganti dengan foto kegiatanmu)
 // =========================================================
 const memoriesData = [
-    { img: "https://picsum.photos/seed/memgen5_1/1400/800", title: "Momen Foto Angkatan Outdoor", date: "NOVEMBER 2026" },
-    { img: "https://picsum.photos/seed/memgen5_2/1400/800", title: "Kebersamaan Setelah Presentasi Project", date: "OKTOBER 2026" },
-    { img: "https://picsum.photos/seed/memgen5_3/1400/800", title: "Sore Santai Bareng Gen 5", date: "OKTOBER 2026" },
-    { img: "https://picsum.photos/seed/memgen5_4/1400/800", title: "Diskusi & Ngoding Bareng di Lab", date: "SEPTEMBER 2026" },
-    { img: "https://picsum.photos/seed/memgen5_5/1400/800", title: "Outing Class & Games Kekompakan", date: "SEPTEMBER 2026" },
-    { img: "https://picsum.photos/seed/memgen5_6/1400/800", title: "Makan Bersama Setelah Ujian", date: "AGUSTUS 2026" },
-    { img: "https://picsum.photos/seed/memgen5_7/1400/800", title: "Semarak Lomba 17 Agustus Gen 5", date: "AGUSTUS 2026" },
-    { img: "https://picsum.photos/seed/memgen5_8/1400/800", title: "Workshop Web & Desain UI/UX", date: "JULI 2026" },
-    { img: "https://picsum.photos/seed/memgen5_9/1400/800", title: "Futsal Bareng Akhir Pekan", date: "JULI 2026" },
-    { img: "https://picsum.photos/seed/memgen5_10/1400/800", title: "Malam Keakraban Angkatan", date: "JUNI 2026" },
-    { img: "https://picsum.photos/seed/memgen5_11/1400/800", title: "Kajian & Berbagi Cerita Bersama", date: "JUNI 2026" },
-    { img: "https://picsum.photos/seed/memgen5_12/1400/800", title: "Kerja Bakti & Bersih Lingkungan", date: "MEI 2026" },
-    { img: "https://picsum.photos/seed/memgen5_13/1400/800", title: "Sesi Foto Seragam Angkatan", date: "MEI 2026" },
-    { img: "https://picsum.photos/seed/memgen5_14/1400/800", title: "Persiapan Lomba & Presentasi Tim", date: "APRIL 2026" },
-    { img: "https://picsum.photos/seed/memgen5_15/1400/800", title: "Hari Pertama Masuk PeTIK II Jombang", date: "MARET 2026" }
+    { img: "assets/fotbar3.jpeg" },
+    { img: "https://picsum.photos/seed/memgen5_2/1400/800" },
+    { img: "https://picsum.photos/seed/memgen5_3/1400/800" },
+    { img: "https://picsum.photos/seed/memgen5_4/1400/800" },
+    { img: "https://picsum.photos/seed/memgen5_5/1400/800" },
+    { img: "https://picsum.photos/seed/memgen5_6/1400/800" },
+    { img: "https://picsum.photos/seed/memgen5_7/1400/800" },
+    { img: "https://picsum.photos/seed/memgen5_8/1400/800" },
+    { img: "https://picsum.photos/seed/memgen5_9/1400/800" },
+    { img: "https://picsum.photos/seed/memgen5_10/1400/800" },
+    { img: "https://picsum.photos/seed/memgen5_11/1400/800" },
+    { img: "https://picsum.photos/seed/memgen5_12/1400/800"},
+    { img: "https://picsum.photos/seed/memgen5_13/1400/800" },
+    { img: "https://picsum.photos/seed/memgen5_14/1400/800"},
+    { img: "https://picsum.photos/seed/memgen5_15/1400/800"}
 ];
 
 // =========================================================
