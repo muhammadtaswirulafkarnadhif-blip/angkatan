@@ -133,11 +133,11 @@ body.locked {
 }
 
 .intro-title {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Montserrat', 'Plus Jakarta Sans', sans-serif;
     font-size: clamp(3rem, 8vw, 5.5rem);
-    font-weight: 800;
-    letter-spacing: 3px;
-    line-height: 1.05;
+    font-weight: 900;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
     margin-bottom: 14px;
 }
 
@@ -194,9 +194,10 @@ body.locked {
 }
 
 .nav-brand {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Syne', 'Montserrat', sans-serif;
     font-weight: 800;
     font-size: 1.15rem;
+    letter-spacing: -0.02em;
     text-decoration: none;
     color: var(--text-main);
     padding-left: 6px;
@@ -275,10 +276,11 @@ body.locked {
 }
 
 .brand-heading {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2.5rem, 6vw, 4.4rem);
-    font-weight: 800;
-    letter-spacing: 2px;
+    font-family: 'Montserrat', 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
     margin-bottom: 10px;
 }
 
