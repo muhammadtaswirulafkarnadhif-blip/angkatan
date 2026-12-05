@@ -56,21 +56,21 @@ const membersData = [
 // 2. DATA 15 FOTO OUR MEMORIES (Ganti dengan foto kegiatanmu)
 // =========================================================
 const memoriesData = [
+    { img: "assets/outbond.jpg" },
+    { img: "assets/harisantri.jpeg" },
     { img: "assets/fotbar3.jpeg" },
-    { img: "https://picsum.photos/seed/memgen5_2/1400/800" },
-    { img: "https://picsum.photos/seed/memgen5_3/1400/800" },
-    { img: "https://picsum.photos/seed/memgen5_4/1400/800" },
-    { img: "https://picsum.photos/seed/memgen5_5/1400/800" },
-    { img: "https://picsum.photos/seed/memgen5_6/1400/800" },
-    { img: "https://picsum.photos/seed/memgen5_7/1400/800" },
-    { img: "https://picsum.photos/seed/memgen5_8/1400/800" },
-    { img: "https://picsum.photos/seed/memgen5_9/1400/800" },
-    { img: "https://picsum.photos/seed/memgen5_10/1400/800" },
-    { img: "https://picsum.photos/seed/memgen5_11/1400/800" },
-    { img: "https://picsum.photos/seed/memgen5_12/1400/800"},
-    { img: "https://picsum.photos/seed/memgen5_13/1400/800" },
-    { img: "https://picsum.photos/seed/memgen5_14/1400/800"},
-    { img: "https://picsum.photos/seed/memgen5_15/1400/800"}
+    { img: "assets/musium.jpeg" },
+    { img: "assets/" },
+    { img: "assets/" },
+    { img: "assets/" },
+    { img: "assets/" },
+    { img: "assets/" },
+    { img: "assets/" },
+    { img: "assets/" },
+    { img: "assets/"},
+    { img: "assets/" },
+    { img: "assets/"},
+    { img: "assets/"}
 ];
 
 // =========================================================
