@@ -330,126 +330,169 @@ document.addEventListener("DOMContentLoaded", () => {
     // =========================================================
     // 7. OUR MEMORIES (15 FOTO) CAROUSEL + SWIPE + LIGHTBOX
     // =========================================================
-    const track = document.getElementById("carouselTrack");
-    const viewport = document.getElementById("carouselViewport");
-    const dotsContainer = document.getElementById("carouselDots");
-    const slideTitle = document.getElementById("slideTitle");
-    const slideDate = document.getElementById("slideDate");
-    const slideCounter = document.getElementById("slideCounter");
-    const progressBar = document.getElementById("carouselProgress");
-    const autoplayToggle = document.getElementById("autoplayToggle");
-    const fullscreenBtn = document.getElementById("fullscreenBtn");
+  // =========================================================
+// OUR MEMORIES CAROUSEL (ANTI-FREEZE & SAFE GUARD)
+// =========================================================
+const track = document.getElementById("carouselTrack");
+const viewport = document.getElementById("carouselViewport");
+const dotsContainer = document.getElementById("carouselDots");
+const slideTitle = document.getElementById("slideTitle");
+const slideDate = document.getElementById("slideDate");
+const slideCounter = document.getElementById("slideCounter");
+const progressBar = document.getElementById("carouselProgress");
+const autoplayToggle = document.getElementById("autoplayToggle");
+const fullscreenBtn = document.getElementById("fullscreenBtn");
 
-    let currentSlide = 0;
-    let isAutoplay = true;
-    const SLIDE_DURATION = 4500;
-    let progressStart = Date.now();
+// Filter data agar item tanpa img yang valid tidak memunculkan "undefined"
+const validMemories = (Array.isArray(memoriesData) ? memoriesData : []).filter(
+    (m) => m && typeof m.img === "string" && m.img.trim() !== ""
+);
 
-    track.innerHTML = memoriesData.map(m => `
-        <div class="carousel-slide">
-            <img src="${m.img}" alt="${m.title}" loading="lazy">
-        </div>
-    `).join("");
+let currentSlide = 0;
+let isAutoplay = true;
+const SLIDE_DURATION = 4500;
+let progressStart = Date.now();
 
-    dotsContainer.innerHTML = memoriesData.map((_, i) => `
-        <button class="dot-btn ${i === 0 ? "active" : ""}" data-index="${i}" aria-label="Slide ${i + 1}"></button>
-    `).join("");
+if (track && validMemories.length > 0) {
+    track.innerHTML = validMemories
+        .map((m, idx) => {
+            const safeTitle = m.title || `Kenangan ${idx + 1}`;
+            return `
+                <div class="carousel-slide">
+                    <img src="${m.img}" alt="${safeTitle}" loading="eager">
+                </div>
+            `;
+        })
+        .join("");
+}
 
-    function goToSlide(index) {
-        currentSlide = (index + memoriesData.length) % memoriesData.length;
-        track.style.transform = `translateX(-${currentSlide * 100}%)`;
+if (dotsContainer && validMemories.length > 0) {
+    dotsContainer.innerHTML = validMemories
+        .map((_, i) => `
+            <button type="button" class="dot-btn ${i === 0 ? "active" : ""}" data-index="${i}" aria-label="Slide ${i + 1}"></button>
+        `)
+        .join("");
+}
 
-        const current = memoriesData[currentSlide];
-        slideTitle.textContent = current.title;
-        slideDate.textContent = current.date;
-        slideCounter.textContent = `${currentSlide + 1} / ${memoriesData.length}`;
+function goToSlide(index) {
+    if (!validMemories.length || !track) return;
 
+    const total = validMemories.length;
+    currentSlide = ((index % total) + total) % total;
+    track.style.transform = `translate3d(-${currentSlide * 100}%, 0, 0)`;
+
+    const current = validMemories[currentSlide] || {};
+    if (slideTitle) slideTitle.textContent = current.title || `Momen ${currentSlide + 1}`;
+    if (slideDate) slideDate.textContent = current.date || "2026";
+    if (slideCounter) slideCounter.textContent = `${currentSlide + 1} / ${total}`;
+
+    if (dotsContainer) {
         dotsContainer.querySelectorAll(".dot-btn").forEach((dot, i) => {
             dot.classList.toggle("active", i === currentSlide);
         });
-
-        progressStart = Date.now();
-        progressBar.style.width = "0%";
     }
 
-    function tickAutoplay() {
-        if (isAutoplay) {
-            const elapsed = Date.now() - progressStart;
-            const pct = Math.min(100, (elapsed / SLIDE_DURATION) * 100);
-            progressBar.style.width = `${pct}%`;
-            if (elapsed >= SLIDE_DURATION) {
-                goToSlide(currentSlide + 1);
-            }
+    progressStart = Date.now();
+    if (progressBar) progressBar.style.width = "0%";
+}
+
+function tickAutoplay() {
+    if (isAutoplay && validMemories.length > 1) {
+        const elapsed = Date.now() - progressStart;
+        const pct = Math.min(100, (elapsed / SLIDE_DURATION) * 100);
+        if (progressBar) progressBar.style.width = `${pct}%`;
+
+        if (elapsed >= SLIDE_DURATION) {
+            goToSlide(currentSlide + 1);
         }
-        requestAnimationFrame(tickAutoplay);
+    } else if (progressBar && !isAutoplay) {
+        // Biarkan progress bar diam saat di-pause
     }
+    requestAnimationFrame(tickAutoplay);
+}
 
-    document.getElementById("prevSlide").addEventListener("click", () => goToSlide(currentSlide - 1));
-    document.getElementById("nextSlide").addEventListener("click", () => goToSlide(currentSlide + 1));
+document.getElementById("prevSlide")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    goToSlide(currentSlide - 1);
+});
 
-    dotsContainer.querySelectorAll(".dot-btn").forEach(dot => {
-        dot.addEventListener("click", () => goToSlide(Number(dot.dataset.index)));
-    });
+document.getElementById("nextSlide")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    goToSlide(currentSlide + 1);
+});
 
-    autoplayToggle.addEventListener("click", () => {
-        isAutoplay = !isAutoplay;
-        progressStart = Date.now();
-        autoplayToggle.innerHTML = isAutoplay
-            ? '<i class="fa-solid fa-pause"></i>'
-            : '<i class="fa-solid fa-play"></i>';
-    });
+dotsContainer?.addEventListener("click", (e) => {
+    const btn = e.target.closest(".dot-btn");
+    if (!btn) return;
+    goToSlide(Number(btn.dataset.index));
+});
 
-    // Swipe / Drag dengan Mouse & Touch
-    let startX = 0;
-    let isDragging = false;
+autoplayToggle?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    isAutoplay = !isAutoplay;
+    progressStart = Date.now();
+    autoplayToggle.innerHTML = isAutoplay
+        ? '<i class="fa-solid fa-pause"></i>'
+        : '<i class="fa-solid fa-play"></i>';
+});
 
-    const onDragStart = (x) => { startX = x; isDragging = true; };
-    const onDragEnd = (x) => {
-        if (!isDragging) return;
-        isDragging = false;
-        const diff = x - startX;
-        if (Math.abs(diff) > 50) {
-            goToSlide(diff < 0 ? currentSlide + 1 : currentSlide - 1);
-        }
-    };
+// Swipe / Drag dengan Mouse & Touch (abaikan klik pada tombol kontrol)
+let startX = 0;
+let isDragging = false;
 
-    viewport.addEventListener("mousedown", (e) => onDragStart(e.clientX));
-    window.addEventListener("mouseup", (e) => onDragEnd(e.clientX));
-    viewport.addEventListener("touchstart", (e) => onDragStart(e.touches[0].clientX), { passive: true });
-    viewport.addEventListener("touchend", (e) => onDragEnd(e.changedTouches[0].clientX));
+const onDragStart = (x, target) => {
+    if (target && target.closest("button")) return;
+    startX = x;
+    isDragging = true;
+};
 
-    // Navigasi Keyboard
-    window.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowRight") goToSlide(currentSlide + 1);
-        if (e.key === "ArrowLeft") goToSlide(currentSlide - 1);
-        if (e.key === "Escape") {
-            memberModal.classList.remove("open");
-            lightbox.classList.remove("open");
-        }
-    });
+const onDragEnd = (x) => {
+    if (!isDragging) return;
+    isDragging = false;
+    const diff = x - startX;
+    if (Math.abs(diff) > 45) {
+        goToSlide(diff < 0 ? currentSlide + 1 : currentSlide - 1);
+    }
+};
 
-    // Lightbox Fullscreen
+viewport?.addEventListener("mousedown", (e) => onDragStart(e.clientX, e.target));
+window.addEventListener("mouseup", (e) => onDragEnd(e.clientX));
+viewport?.addEventListener("touchstart", (e) => onDragStart(e.touches[0].clientX, e.target), { passive: true });
+viewport?.addEventListener("touchend", (e) => onDragEnd(e.changedTouches[0].clientX));
+
+// Navigasi Keyboard
+window.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") goToSlide(currentSlide + 1);
+    if (e.key === "ArrowLeft") goToSlide(currentSlide - 1);
+});
+
+// Lightbox Fullscreen
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightboxImg");
     const lightboxCaption = document.getElementById("lightboxCaption");
 
-    fullscreenBtn.addEventListener("click", () => {
-        const current = memoriesData[currentSlide];
+    fullscreenBtn?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const current = validMemories[currentSlide];
+        if (!current || !lightbox || !lightboxImg) return;
         lightboxImg.src = current.img;
-        lightboxCaption.textContent = `${current.title} — ${current.date}`;
+        if (lightboxCaption) {
+            lightboxCaption.textContent = `${current.title || `Momen ${currentSlide + 1}`} — ${current.date || "2026"}`;
+        }
         lightbox.classList.add("open");
     });
 
-    document.getElementById("lightboxClose").addEventListener("click", () => lightbox.classList.remove("open"));
-    lightbox.addEventListener("click", (e) => {
+    document.getElementById("lightboxClose")?.addEventListener("click", () => {
+        lightbox?.classList.remove("open");
+    });
+
+    lightbox?.addEventListener("click", (e) => {
         if (e.target === lightbox) lightbox.classList.remove("open");
     });
 
-    // Tombol Rayakan di Footer
-    document.getElementById("celebrateBtn").addEventListener("click", (e) => {
-        launchConfetti(e.clientX, e.clientY, 130);
-    });
-
+    // Jalankan carousel di dalam scope yang sama
     goToSlide(0);
-    tickAutoplay();
+    if (typeof tickAutoplay === "function") {
+        tickAutoplay();
+    }
 });
