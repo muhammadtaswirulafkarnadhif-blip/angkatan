@@ -327,9 +327,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (e.target === memberModal) memberModal.classList.remove("open");
     });
 
-    // =========================================================
-    // 7. OUR MEMORIES (15 FOTO) CAROUSEL + SWIPE + LIGHTBOX
-    // =========================================================
+  
   // =========================================================
 // OUR MEMORIES CAROUSEL (ANTI-FREEZE & SAFE GUARD)
 // =========================================================
