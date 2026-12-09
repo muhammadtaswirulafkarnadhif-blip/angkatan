@@ -2,31 +2,39 @@
 // 1. DATA 48 ANGGOTA (Ganti nama, handle, quote & foto lokalmu)
 // =========================================================
 const membersData = [
-    { id: 1, name: "M. Taswirul Afkar", handle: "@nadil.dev", quote: "Bukan cuma soal kode yang jalan, tapi kenangan yang terus bertahan.", img: "https://picsum.photos/seed/gen5m1/500/620" },
-    { id: 2, name: "Ahmad Fauzan", handle: "@ahmadfauzan_", quote: "Belajar hari ini, berkarya untuk masa depan.", img: "https://picsum.photos/seed/gen5m2/500/620" },
-    { id: 3, name: "Bagas Pratama", handle: "@bagaspratama", quote: "Ngoding bareng, pusing bareng, sukses bareng.", img: "https://picsum.photos/seed/gen5m3/500/620" },
-    { id: 4, name: "Cahyo Nugroho", handle: "@cahyonugroho", quote: "Solidaritas tanpa batas di PeTIK II Gen 5.", img: "https://picsum.photos/seed/gen5m4/500/620" },
-    { id: 5, name: "Dimas Saputra", handle: "@dimassaputra_", quote: "Error itu biasa, menyerah itu bukan pilihan.", img: "https://picsum.photos/seed/gen5m5/500/620" },
-    { id: 6, name: "Eko Wahyudi", handle: "@ekowahyudi", quote: "Langkah kecil tiap hari membawa perubahan besar.", img: "https://picsum.photos/seed/gen5m6/500/620" },
-    { id: 7, name: "Farhan Ramadhan", handle: "@farhanrmdhn", quote: "Terus bertumbuh dan jangan lupa bersyukur.", img: "https://picsum.photos/seed/gen5m7/500/620" },
-    { id: 8, name: "Galih Setiawan", handle: "@galihsetia_", quote: "Kopi hangat dan kode bersih adalah kunci.", img: "https://picsum.photos/seed/gen5m8/500/620" },
-    { id: 9, name: "Hafidz Maulana", handle: "@hafidzmaulana", quote: "Masuk dengan harapan, keluar membawa keahlian.", img: "https://picsum.photos/seed/gen5m9/500/620" },
-    { id: 10, name: "Ilham Kurniawan", handle: "@ilhamkrnwn", quote: "Tetap tenang meski deadline di depan mata.", img: "https://picsum.photos/seed/gen5m10/500/620" },
-    { id: 11, name: "Joko Santoso", handle: "@jokosantoso_", quote: "Satu tim, satu mimpi, satu angkatan.", img: "https://picsum.photos/seed/gen5m11/500/620" },
-    { id: 12, name: "Kevin Darmawan", handle: "@kevindrmwn", quote: "Kreativitas tidak pernah mengenal batas.", img: "https://picsum.photos/seed/gen5m12/500/620" },
-    { id: 13, name: "Lukman Hakim", handle: "@lukmanhkm_", quote: "Proses tidak akan pernah mengkhianati hasil.", img: "https://picsum.photos/seed/gen5m13/500/620" },
-    { id: 14, name: "M. Rizky Pratama", handle: "@rizkypratama", quote: "Jadikan setiap baris kode penuh makna.", img: "https://picsum.photos/seed/gen5m14/500/620" },
-    { id: 15, name: "Naufal Hidayat", handle: "@naufalhdy_", quote: "Kebersamaan di sini tak akan tergantikan.", img: "https://picsum.photos/seed/gen5m15/500/620" },
-    { id: 16, name: "Oki Firmansyah", handle: "@okifirmansyah", quote: "Tetap rendah hati dan terus belajar hal baru.", img: "https://picsum.photos/seed/gen5m16/500/620" },
-    { id: 17, name: "Panji Wibowo", handle: "@panjiwibowo", quote: "Waktu cepat berlalu, kenangan tetap abadi.", img: "https://picsum.photos/seed/gen5m17/500/620" },
-    { id: 18, name: "Qori Abdillah", handle: "@qoriabdillah", quote: "Bermanfaat bagi sesama lewat teknologi.", img: "https://picsum.photos/seed/gen5m18/500/620" },
-    { id: 19, name: "Rafi Akbar", handle: "@rafiakbar_", quote: "Mimpi besar dimulai dari keberanian mencoba.", img: "https://picsum.photos/seed/gen5m19/500/620" },
-    { id: 20, name: "Satria Pamungkas", handle: "@satriapmk", quote: "Pantang pulang sebelum project tuntas.", img: "https://picsum.photos/seed/gen5m20/500/620" },
-    { id: 21, name: "Taufik Hidayat", handle: "@taufikhdy_", quote: "Semangat terus untuk kita semua Gen 5!", img: "https://picsum.photos/seed/gen5m21/500/620" },
-    { id: 22, name: "Umar Al Faruq", handle: "@umarfaruq", quote: "Ilmu, adab, dan karya berjalan beriringan.", img: "https://picsum.photos/seed/gen5m22/500/620" },
-    { id: 23, name: "Vino Mahendra", handle: "@vinomahendra", quote: "Setiap bug pasti ada solusinya.", img: "https://picsum.photos/seed/gen5m23/500/620" },
-    { id: 24, name: "Wahyu Ramadhan", handle: "@wahyurmdhn_", quote: "Cerita terbaik lahir dari perjuangan bersama.", img: "https://picsum.photos/seed/gen5m24/500/620" },
-    { id: 25, name: "Yoga Aditya", handle: "@yogaaditya", quote: "Jangan takut gagal, takutlah tidak mencoba.", img: "https://picsum.photos/seed/gen5m25/500/620" },
+
+                                                //Anak PPL
+
+
+    { id: 1, name: "M. Irsyad Abiyasa", handle: "@irsyadabeyss_", quote: "Man Jadda Wa Jadda.", img: "assets/fotopersonal/irsyad Abiyasa.jpg" },
+    { id: 2, name: "Ahmad Syafi' Muzaqqi", handle: "@ahmadfauzan_", quote: "Belajar hari ini, berkarya untuk masa depan.", img: "https://picsum.photos/seed/gen5m2/500/620" },
+    { id: 3, name: "Ahmad Mustofa", handle: "@bagaspratama", quote: "Ngoding bareng, pusing bareng, sukses bareng.", img: "https://picsum.photos/seed/gen5m3/500/620" },
+    { id: 4, name: "Arip Supraman Wahid", handle: "@cahyonugroho", quote: "Solidaritas tanpa batas di PeTIK II Gen 5.", img: "https://picsum.photos/seed/gen5m4/500/620" },
+    { id: 5, name: "Fariz Ardiansyah", handle: "@dimassaputra_", quote: "Error itu biasa, menyerah itu bukan pilihan.", img: "https://picsum.photos/seed/gen5m5/500/620" },
+    { id: 6, name: "Hafed Parully Yusman", handle: "@ekowahyudi", quote: "Langkah kecil tiap hari membawa perubahan besar.", img: "https://picsum.photos/seed/gen5m6/500/620" },
+    { id: 7, name: "Iman Taufiqurrahman", handle: "@farhanrmdhn", quote: "Terus bertumbuh dan jangan lupa bersyukur.", img: "https://picsum.photos/seed/gen5m7/500/620" },
+    { id: 8, name: "Jallaluddin Rachmad", handle: "@galihsetia_", quote: "Kopi hangat dan kode bersih adalah kunci.", img: "https://picsum.photos/seed/gen5m8/500/620" },
+    { id: 9, name: "M. Azkiya", handle: "@hafidzmaulana", quote: "Masuk dengan harapan, keluar membawa keahlian.", img: "https://picsum.photos/seed/gen5m9/500/620" },
+    { id: 10, name: "Muhamad Qois Burhan Nudin", handle: "@ilhamkrnwn", quote: "Tetap tenang meski deadline di depan mata.", img: "https://picsum.photos/seed/gen5m10/500/620" },
+    { id: 11, name: "Muhammad Aziz", handle: "@jokosantoso_", quote: "Satu tim, satu mimpi, satu angkatan.", img: "https://picsum.photos/seed/gen5m11/500/620" },
+    { id: 12, name: "Muhammad Fahri Ibriz", handle: "@kevindrmwn", quote: "Kreativitas tidak pernah mengenal batas.", img: "https://picsum.photos/seed/gen5m12/500/620" },
+    { id: 13, name: "Muhammad Firdaus", handle: "@lukmanhkm_", quote: "Proses tidak akan pernah mengkhianati hasil.", img: "https://picsum.photos/seed/gen5m13/500/620" },
+    { id: 14, name: "Muhammad Juhdan Alhakim", handle: "@rizkypratama", quote: "Jadikan setiap baris kode penuh makna.", img: "https://picsum.photos/seed/gen5m14/500/620" },
+    { id: 15, name: "Muhammad Mukhtar Amin", handle: "@naufalhdy_", quote: "Kebersamaan di sini tak akan tergantikan.", img: "https://picsum.photos/seed/gen5m15/500/620" },
+    { id: 16, name: "Muhammad Rafli Eka Prastyo", handle: "@okifirmansyah", quote: "Tetap rendah hati dan terus belajar hal baru.", img: "https://picsum.photos/seed/gen5m16/500/620" },
+    { id: 17, name: "Muhammad Robain", handle: "@panjiwibowo", quote: "Waktu cepat berlalu, kenangan tetap abadi.", img: "https://picsum.photos/seed/gen5m17/500/620" },
+    { id: 18, name: "Muhammad Said", handle: "@qoriabdillah", quote: "Bermanfaat bagi sesama lewat teknologi.", img: "https://picsum.photos/seed/gen5m18/500/620" },
+    { id: 19, name: "Nasrul Thaib", handle: "@rafiakbar_", quote: "Mimpi besar dimulai dari keberanian mencoba.", img: "https://picsum.photos/seed/gen5m19/500/620" },
+    { id: 20, name: "Muhammad Taswirul Afkarnadhif", handle: "@satriapmk", quote: "Pantang pulang sebelum project tuntas.", img: "https://picsum.photos/seed/gen5m20/500/620" },
+    { id: 21, name: "Muhammad Yunus", handle: "@taufikhdy_", quote: "Semangat terus untuk kita semua Gen 5!", img: "https://picsum.photos/seed/gen5m21/500/620" },
+    { id: 22, name: "Muhammad Sohib", handle: "@umarfaruq", quote: "Ilmu, adab, dan karya berjalan beriringan.", img: "https://picsum.photos/seed/gen5m22/500/620" },
+    { id: 23, name: "Sony Fybrian Maulana Setyawan", handle: "@vinomahendra", quote: "Setiap bug pasti ada solusinya.", img: "https://picsum.photos/seed/gen5m23/500/620" },
+    { id: 24, name: "Zacky Aji Purnomo", handle: "@wahyurmdhn_", quote: "Cerita terbaik lahir dari perjuangan bersama.", img: "https://picsum.photos/seed/gen5m24/500/620" },
+    { id: 25, name: "Farhanul Hakim", handle: "@yogaaditya", quote: "Jangan takut gagal, takutlah tidak mencoba.", img: "https://picsum.photos/seed/gen5m25/500/620" },
+
+                                                    //Anak DM//
+
+
     { id: 26, name: "Zaki Mubarok", handle: "@zakimubarok", quote: "Fokus pada tujuan, nikmati setiap prosesnya.", img: "https://picsum.photos/seed/gen5m26/500/620" },
     { id: 27, name: "Adit Purnomo", handle: "@aditpurnomo", quote: "Gen 5 selalu di hati, sampai kapan pun.", img: "https://picsum.photos/seed/gen5m27/500/620" },
     { id: 28, name: "Bayu Kusuma", handle: "@bayukusuma_", quote: "Berawal dari asing, berakhir jadi saudara.", img: "https://picsum.photos/seed/gen5m28/500/620" },
@@ -56,10 +64,10 @@ const membersData = [
 // 2. DATA 15 FOTO OUR MEMORIES (Ganti dengan foto kegiatanmu)
 // =========================================================
 const memoriesData = [
-    { img: "assets/outbond.jpg" },
-    { img: "assets/harisantri.jpeg" },
-    { img: "assets/fotbar3.jpeg" },
-    { img: "assets/musium.jpeg" },
+    { img: "assets/fotokenangan/outbond.jpg" },
+    { img: "assets/fotokenangan/harisantri.jpeg" },
+    { img: "assets/fotokenangan/fotbar3.jpeg" },
+    { img: "assets/fotokenangan/musium.jpeg" },
     { img: "assets/" },
     { img: "assets/" },
     { img: "assets/" },
